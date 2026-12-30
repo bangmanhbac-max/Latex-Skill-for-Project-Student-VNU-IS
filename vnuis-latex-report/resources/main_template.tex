@@ -1,0 +1,219 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \usepackage{amssymb}
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+    \setsansfont{Times New Roman}
+    \setmonofont{Times New Roman}
+  }{
+    \setmainfont{texgyretermes}[
+      Extension = .otf,
+      UprightFont = *-regular,
+      BoldFont = *-bold,
+      ItalicFont = *-italic,
+      BoldItalicFont = *-bolditalic
+    ]
+    \setsansfont{texgyretermes}[
+      Extension = .otf,
+      UprightFont = *-regular,
+      BoldFont = *-bold,
+      ItalicFont = *-italic,
+      BoldItalicFont = *-bolditalic
+    ]
+    \setmonofont{texgyretermes}[
+      Extension = .otf,
+      UprightFont = *-regular,
+      BoldFont = *-bold,
+      ItalicFont = *-italic,
+      BoldItalicFont = *-bolditalic
+    ]
+  }
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1,T5]{fontenc}
+  \usepackage{tgtermes}
+  \usepackage{newtxmath}
+  \renewcommand{\sfdefault}{\rmdefault}
+  \renewcommand{\ttdefault}{\rmdefault}
+\fi
+
+\usepackage[top=2.5cm,bottom=2.5cm,left=3.0cm,right=2.0cm]{geometry}
+\usepackage[none]{hyphenat}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\emergencystretch=3em
+
+\usepackage{enumitem}
+\setlist{leftmargin=1.5em, itemsep=3pt, parsep=0pt, topsep=3pt}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,backgrounds}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,breakable,skins}
+
+\definecolor{codekw}{RGB}{0,51,153}
+\definecolor{codetype}{RGB}{115,35,140}
+\definecolor{codestr}{RGB}{163,21,21}
+\definecolor{codecmt}{RGB}{0,120,60}
+
+\lstdefinelanguage{GenericCode}{
+  keywords={async,await,const,let,var,function,return,if,else,try,catch,for,of,in,while,def,class,import,from,with,as,true,false,null,None,True,False,require,emit,public,external,view,payable,returns,configure,terminal,router,interface,ip,address,exit,end},
+  keywordstyle=\color{codekw}\bfseries,
+  ndkeywords={uint8,uint64,uint256,bytes,bytes32,string,bool,Promise,Number,Math,JSON,Date,Array,String,Object,int,float,dict,list},
+  ndkeywordstyle=\color{codetype},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{codecmt}\itshape,
+  stringstyle=\color{codestr},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+\newtcblisting{codebox}[1]{
+  listing only,
+  breakable,
+  enhanced,
+  colback=gray!2,
+  colframe=black!70,
+  boxrule=0.6pt,
+  arc=4pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  pad at break=3pt,
+  before skip=6pt,
+  after skip=8pt,
+  listing options={
+    language=#1,
+    basicstyle=\fontsize{9.5}{12}\selectfont\ttfamily,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2,
+    aboveskip=0pt,
+    belowskip=0pt
+  }
+}
+
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{seqsplit}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\captionsetup{font={small,bf,it},labelfont={bf,it},textfont={bf,it}}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\raggedbottom
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  citecolor=black
+}
+
+\renewcommand{\cftchappresnum}{Chapter }
+\renewcommand{\cftchapaftersnum}{.}
+\newlength{\chapnumlen}
+\settowidth{\chapnumlen}{\bfseries Chapter 5.\enspace}
+\setlength{\cftchapnumwidth}{\chapnumlen}
+\setlength{\cftbeforetoctitleskip}{-18pt}
+\setlength{\cftaftertoctitleskip}{10pt}
+\setlength{\cftbeforeloftitleskip}{-18pt}
+\setlength{\cftafterloftitleskip}{8pt}
+\setlength{\cftbeforelottitleskip}{-18pt}
+\setlength{\cftafterlottitleskip}{10pt}
+\setlength{\cftbeforechapskip}{3pt}
+\setlength{\cftbeforefigskip}{1.0pt}
+\setlength{\cftbeforetabskip}{1.5pt}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{16}{20}\selectfont\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{15}{19}\selectfont\bfseries}
+  {Chapter \thechapter.}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{10pt}
+\titleformat{\section}
+  {\normalfont\fontsize{13.5}{17}\selectfont\bfseries}
+  {\thesection.}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\fontsize{12.5}{16}\selectfont\bfseries}
+  {\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries}
+  {\thesubsubsection.}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\normalfont\fontsize{10}{12}\selectfont REPORT\_HEADER\_TITLE}
+\fancyfoot[C]{\normalfont\fontsize{10}{12}\selectfont \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\screenshotplaceholder}[2]{
+  \begin{figure}[htbp]
+    \centering
+    \fbox{
+      \begin{minipage}{0.92\textwidth}
+        \vspace{1.3cm}
+        \centering
+        [SCREENSHOT TO CAPTURE -- #1]
+        \vspace{0.3cm}
+
+        Capture guide: #2
+        \vspace{1.3cm}
+      \end{minipage}
+    }
+    \caption{#1}
+  \end{figure}
+}
+
+\begin{document}
+
+% Cover Page
+\hypersetup{pageanchor=false}
+\input{cover}
+\hypersetup{pageanchor=true}
+
+% Front Matter
+\pagenumbering{roman}
+\input{frontmatter}
+
+% Main Content
+\pagenumbering{arabic}
+% \input{chapters/chapter1}
+\clearpage
+\input{references}
+
+\end{document}

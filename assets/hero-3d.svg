@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="100%" role="img" aria-label="VNU-IS LaTeX Report Skill 3D Architecture Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="25%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCenter" cx="55%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="82%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cubeRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="pdfTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="18" fill="url(#bgGrad)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#glowLeft)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#glowCenter)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#glowRight)"/>
+
+  <!-- 3D Isometric Perspective Floor Grid -->
+  <g stroke="#334155" stroke-width="0.8" opacity="0.35">
+    <path d="M120 355 L600 225 L1080 355 L600 410 Z" fill="none"/>
+    <path d="M240 322 L720 402 M360 290 L840 370 M480 257 L960 338" fill="none"/>
+    <path d="M240 365 L720 255 M360 380 L840 285 M480 395 L960 315" fill="none"/>
+  </g>
+
+  <!-- Title & Subtitle Left Header -->
+  <g transform="translate(56, 58)">
+    <rect x="0" y="0" width="218" height="28" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+    <circle cx="16" cy="14" r="4.5" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="30" y="18.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#BAE6FD" letter-spacing="0.8">ANTIGRAVITY GLOBAL SKILL</text>
+
+    <text x="0" y="72" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="700" fill="#F8FAFC">VNU-IS LaTeX Report Skill</text>
+    <text x="0" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#94A3B8">Presentation-Only Engine · Times New Roman · PDF Preview · Overleaf ZIP</text>
+  </g>
+
+  <!-- Floating Isometric 3D Module 1: LaTeX Source Stack (Left-Bottom) -->
+  <g transform="translate(150, 210)" filter="url(#softShadow)">
+    <animateTransform attributeName="transform" type="translate" values="150,210; 150,198; 150,210" dur="4.2s" repeatCount="indefinite"/>
+    <!-- 3D Extruded Base -->
+    <polygon points="0,48 95,0 190,48 95,96" fill="url(#cubeTop)" opacity="0.92"/>
+    <polygon points="0,48 95,96 95,126 0,78" fill="url(#cubeLeft)"/>
+    <polygon points="95,96 190,48 190,78 95,126" fill="url(#cubeRight)"/>
+    <!-- Floating Source Sheet -->
+    <polygon points="22,36 96,-2 168,35 94,73" fill="#0F172A" stroke="#7DD3FC" stroke-width="1.4"/>
+    <text x="95" y="34" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#7DD3FC">main.tex</text>
+    <text x="95" y="50" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#CBD5E1">Zero &amp; · T1/T5</text>
+    <text x="95" y="146" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#E2E8F0">1. Draft &amp; Rules</text>
+  </g>
+
+  <!-- Animated Data Flow Track 1 -> 2 -->
+  <g>
+    <path id="track1" d="M 332 252 Q 425 220 498 250" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 332 252 Q 425 220 498 250" fill="none" stroke="url(#beamGrad)" stroke-width="2.5" stroke-dasharray="10 12" stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset" from="44" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <circle r="4.5" fill="#38BDF8" filter="url(#neonGlow)">
+      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 332 252 Q 425 220 498 250"/>
+    </circle>
+  </g>
+
+  <!-- Floating Isometric 3D Module 2: Core Compiler & Audit Cube (Center) -->
+  <g transform="translate(505, 178)" filter="url(#softShadow)">
+    <animateTransform attributeName="transform" type="translate" values="505,178; 505,164; 505,178" dur="3.6s" repeatCount="indefinite"/>
+    <!-- 3D Cube -->
+    <polygon points="0,56 110,0 220,56 110,112" fill="url(#cubeTop)"/>
+    <polygon points="0,56 110,112 110,162 0,106" fill="url(#cubeLeft)"/>
+    <polygon points="110,112 220,56 220,106 110,162" fill="url(#cubeRight)"/>
+    <!-- Floating Halo Ring -->
+    <ellipse cx="110" cy="56" rx="76" ry="34" fill="none" stroke="#E0E7FF" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.85">
+      <animateTransform attributeName="transform" type="rotate" from="0 110 56" to="360 110 56" dur="16s" repeatCount="indefinite"/>
+    </ellipse>
+    <text x="110" y="52" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">build_and_audit.ps1</text>
+    <text x="110" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#E0F2FE">pdfLaTeX ×3 · XeLaTeX ×2</text>
+    <text x="110" y="184" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#E2E8F0">2. Compile &amp; QA Audit</text>
+  </g>
+
+  <!-- Animated Data Flow Track 2 -> 3 -->
+  <g>
+    <path d="M 718 248 Q 805 215 885 248" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 718 248 Q 805 215 885 248" fill="none" stroke="url(#beamGrad)" stroke-width="2.5" stroke-dasharray="10 12" stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset" from="44" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <circle r="4.5" fill="#34D399" filter="url(#neonGlow)">
+      <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite" path="M 718 248 Q 805 215 885 248"/>
+    </circle>
+  </g>
+
+  <!-- Floating Isometric 3D Module 3: Ready PDF Preview & Overleaf ZIP (Right) -->
+  <g transform="translate(888, 196)" filter="url(#softShadow)">
+    <animateTransform attributeName="transform" type="translate" values="888,196; 888,184; 888,196" dur="4.6s" repeatCount="indefinite"/>
+    <polygon points="0,50 100,0 200,50 100,100" fill="url(#pdfTop)"/>
+    <polygon points="0,50 100,100 100,132 0,82" fill="#064E3B"/>
+    <polygon points="100,100 200,50 200,82 100,132" fill="#065F46"/>
+    <!-- Floating Verified Card -->
+    <polygon points="24,40 100,2 176,40 100,78" fill="#022C22" stroke="#6EE7B7" stroke-width="1.4"/>
+    <text x="100" y="38" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#6EE7B7">Preview PDF</text>
+    <text x="100" y="54" text-anchor="middle" font-family="Consolas, monospace" font-size="10.5" fill="#D1FAE5">+ overleaf.zip</text>
+    <text x="100" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#E2E8F0">3. Visual QA &amp; Export</text>
+  </g>
+
+  <!-- Ambient Floating Orbit Particles -->
+  <circle cx="420" cy="120" r="2.5" fill="#38BDF8" opacity="0.6">
+    <animate attributeName="cy" values="120;105;120" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="790" cy="110" r="3" fill="#A78BFA" opacity="0.55">
+    <animate attributeName="cy" values="110;126;110" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1080" cy="145" r="2.2" fill="#34D399" opacity="0.65">
+    <animate attributeName="cy" values="145;132;145" dur="2.9s" repeatCount="indefinite"/>
+  </circle>
+</svg>

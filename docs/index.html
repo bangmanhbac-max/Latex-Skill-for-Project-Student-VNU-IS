@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VNU-IS LaTeX Report Skill — 3D Interactive Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #070b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      pointer-events: none;
+    }
+    .glass {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    p.lead {
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .card h3 {
+      font-size: 15px;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <main class="overlay">
+    <section class="glass">
+      <span class="badge">ANTIGRAVITY GLOBAL SKILL · PRESENTATION ONLY</span>
+      <h1>VNU-IS LaTeX Report Skill</h1>
+      <p class="lead">
+        Tự động chuẩn hóa báo cáo LaTeX cho mọi môn học tại VNU-IS: 100% Times New Roman,
+        cấm ký tự <code>&amp;</code> trong văn bản, bảng trắng đen cơ bản, khung code bo tròn tô màu,
+        kiểm lỗi tự động, xem preview PDF trực tiếp và xuất gói Overleaf ZIP.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Hỏi thông tin trước</h3>
+          <p>Luôn hỏi tên đề tài, mã môn, thông tin nhóm (Trang 2) và logo bìa trước khi khởi tạo.</p>
+        </div>
+        <div class="card">
+          <h3>2. Chuẩn trình bày thuần túy</h3>
+          <p>Không áp đặt nội dung hay mục lục môn học, bám sát 100% đề tài hiện tại.</p>
+        </div>
+        <div class="card">
+          <h3>3. Kiểm lỗi &amp; Dual Compile</h3>
+          <p>Chạy song song pdfLaTeX (3 lượt) và XeLaTeX (2 lượt), bắt sạch lỗi <code>&amp;</code> và trích dẫn gộp.</p>
+        </div>
+        <div class="card">
+          <h3>4. Preview PDF &amp; Overleaf ZIP</h3>
+          <p>Kiểm tra trực quan từng trang PDF và đóng gói sẵn file ZIP upload thẳng lên Overleaf.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass">
+      <h2 style="font-size: 20px; margin-bottom: 8px;">Cài nhanh trên Windows (PowerShell)</h2>
+      <p class="lead">Chạy trực tiếp để cài Global Skill vào <code>%USERPROFILE%\.gemini\config\skills\vnuis-latex-report</code>:</p>
+      <pre>git clone https://github.com/bangmanhbac-max/Latex-Skill-for-Project-Student-VNU-IS.git
+cd Latex-Skill-for-Project-Student-VNU-IS
+powershell -ExecutionPolicy Bypass -File .\install.ps1</pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+    const container = document.getElementById("canvas-wrap");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.4, 9);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const light1 = new THREE.PointLight(0x38bdf8, 28, 30);
+    light1.position.set(4, 4, 6);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0x818cf8, 24, 30);
+    light2.position.set(-5, -2, 4);
+    scene.add(light2);
+
+    scene.add(new THREE.AmbientLight(0x94a3b8, 0.9));
+
+    const coreGroup = new THREE.Group();
+    scene.add(coreGroup);
+
+    const icosa = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.55, 1),
+      new THREE.MeshStandardMaterial({
+        color: 0x1d4ed8,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.35,
+        wireframe: true
+      })
+    );
+    coreGroup.add(icosa);
+
+    const ringGeo = new THREE.TorusGeometry(2.65, 0.04, 16, 90);
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.45 });
+    const ring1 = new THREE.Mesh(ringGeo, ringMat);
+    ring1.rotation.x = Math.PI / 2.6;
+    coreGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(3.2, 0.03, 16, 100),
+      new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.4 })
+    );
+    ring2.rotation.y = Math.PI / 3;
+    coreGroup.add(ring2);
+
+    const particles = new THREE.BufferGeometry();
+    const count = 420;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count * 3; i++) {
+      pos[i] = (Math.random() - 0.5) * 22;
+    }
+    particles.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(
+      particles,
+      new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.045, transparent: true, opacity: 0.65 })
+    );
+    scene.add(pts);
+
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener("mousemove", (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.8;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      icosa.rotation.y += 0.004;
+      icosa.rotation.x += 0.002;
+      ring1.rotation.z += 0.0035;
+      ring2.rotation.z -= 0.0025;
+      pts.rotation.y += 0.0007;
+      coreGroup.position.x += (mouseX - coreGroup.position.x) * 0.05;
+      coreGroup.position.y += (-mouseY - coreGroup.position.y) * 0.05;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
