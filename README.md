@@ -111,8 +111,8 @@ chmod +x ./install.sh && ./install.sh
 ## Cách sử dụng sau khi cài đặt
 
 1. Mở thư mục dự án bất kỳ của bạn trong **Antigravity**.
-2. Nhắn một câu tự nhiên như:
-   > *"Hãy viết báo cáo LaTeX cho dự án này theo chuẩn vnuis-latex-report và cho tôi xem preview PDF."*
+2. Gõ trực tiếp **`@vnuis-latex-report`** (chọn từ mục **Rules** trong menu `@`) hoặc nhắn một câu tự nhiên như:
+   > *"Dùng `@vnuis-latex-report` viết báo cáo LaTeX cho dự án này và cho tôi xem preview PDF."*
    hoặc:
    > *"Chuyển file báo cáo Word/Markdown này sang LaTeX đẹp kèm preview PDF giúp tôi."*
 3. AI sẽ tự động kích hoạt **`vnuis-latex-report`**, hỏi bạn:
@@ -135,6 +135,8 @@ Latex-Skill-for-Project-Student-VNU-IS/
 │   └── pipeline-3d.svg               # Hoạt ảnh 3D SVG quy trình 4 bước
 ├── docs/
 │   └── index.html                    # Giao diện 3D WebGL (Three.js) tương tác trực tiếp
+├── rules/
+│   └── vnuis-latex-report.md         # Global Rule hỗ trợ gọi nhanh qua @vnuis-latex-report
 └── vnuis-latex-report/               # Thư mục Global Skill hoàn chỉnh
     ├── SKILL.md                      # Định nghĩa quy tắc trình bày thuần túy & luồng kiểm duyệt
     ├── resources/
